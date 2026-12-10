@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: index-html
+  namespace: erpadsui
+data:
+  index.html:  |
+    <!DOCTYPE html>
+    <html>
+    <body>
+      <h1>Request headers</h1>
+      <p>X-Forwarded-For: <!--# echo var="http_x_forwarded_for" --></p>
+      <p>Remote address (the proxy): <!--# echo var="remote_addr" --></p>
+    </body>
+    </html>
